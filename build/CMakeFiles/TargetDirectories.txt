@@ -1,0 +1,3 @@
+C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/build/CMakeFiles/OptiScan.dir
+C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/build/CMakeFiles/edit_cache.dir
+C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/build/CMakeFiles/rebuild_cache.dir

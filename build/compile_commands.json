@@ -1,0 +1,8 @@
+[
+{
+  "directory": "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/OptiScan.dir/includes_CXX.rsp -g -o CMakeFiles\\OptiScan.dir\\src\\optiscan.cpp.obj -c C:\\Users\\Mahadhevha\\Downloads\\Temavrix\\TemavrixProjects\\OptiScan\\src\\optiscan.cpp",
+  "file": "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/src/optiscan.cpp",
+  "output": "CMakeFiles/OptiScan.dir/src/optiscan.cpp.obj"
+}
+]
