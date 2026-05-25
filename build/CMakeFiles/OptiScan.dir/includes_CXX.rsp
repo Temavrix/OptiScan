@@ -1,1 +1,1 @@
--isystem C:/msys64/ucrt64/include/opencv4
+-IC:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui -IC:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/backends -isystem C:/msys64/ucrt64/include/opencv4

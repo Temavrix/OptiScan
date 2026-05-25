@@ -128,6 +128,174 @@ OptiScan/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/build
 .PHONY : OptiScan/fast
 
+dependencies/imgui/backends/imgui_impl_glfw.obj: dependencies/imgui/backends/imgui_impl_glfw.cpp.obj
+.PHONY : dependencies/imgui/backends/imgui_impl_glfw.obj
+
+# target to build an object file
+dependencies/imgui/backends/imgui_impl_glfw.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.obj
+.PHONY : dependencies/imgui/backends/imgui_impl_glfw.cpp.obj
+
+dependencies/imgui/backends/imgui_impl_glfw.i: dependencies/imgui/backends/imgui_impl_glfw.cpp.i
+.PHONY : dependencies/imgui/backends/imgui_impl_glfw.i
+
+# target to preprocess a source file
+dependencies/imgui/backends/imgui_impl_glfw.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.i
+.PHONY : dependencies/imgui/backends/imgui_impl_glfw.cpp.i
+
+dependencies/imgui/backends/imgui_impl_glfw.s: dependencies/imgui/backends/imgui_impl_glfw.cpp.s
+.PHONY : dependencies/imgui/backends/imgui_impl_glfw.s
+
+# target to generate assembly for a file
+dependencies/imgui/backends/imgui_impl_glfw.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.s
+.PHONY : dependencies/imgui/backends/imgui_impl_glfw.cpp.s
+
+dependencies/imgui/backends/imgui_impl_opengl3.obj: dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj
+.PHONY : dependencies/imgui/backends/imgui_impl_opengl3.obj
+
+# target to build an object file
+dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj
+.PHONY : dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj
+
+dependencies/imgui/backends/imgui_impl_opengl3.i: dependencies/imgui/backends/imgui_impl_opengl3.cpp.i
+.PHONY : dependencies/imgui/backends/imgui_impl_opengl3.i
+
+# target to preprocess a source file
+dependencies/imgui/backends/imgui_impl_opengl3.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.i
+.PHONY : dependencies/imgui/backends/imgui_impl_opengl3.cpp.i
+
+dependencies/imgui/backends/imgui_impl_opengl3.s: dependencies/imgui/backends/imgui_impl_opengl3.cpp.s
+.PHONY : dependencies/imgui/backends/imgui_impl_opengl3.s
+
+# target to generate assembly for a file
+dependencies/imgui/backends/imgui_impl_opengl3.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.s
+.PHONY : dependencies/imgui/backends/imgui_impl_opengl3.cpp.s
+
+dependencies/imgui/imgui.obj: dependencies/imgui/imgui.cpp.obj
+.PHONY : dependencies/imgui/imgui.obj
+
+# target to build an object file
+dependencies/imgui/imgui.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj
+.PHONY : dependencies/imgui/imgui.cpp.obj
+
+dependencies/imgui/imgui.i: dependencies/imgui/imgui.cpp.i
+.PHONY : dependencies/imgui/imgui.i
+
+# target to preprocess a source file
+dependencies/imgui/imgui.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.i
+.PHONY : dependencies/imgui/imgui.cpp.i
+
+dependencies/imgui/imgui.s: dependencies/imgui/imgui.cpp.s
+.PHONY : dependencies/imgui/imgui.s
+
+# target to generate assembly for a file
+dependencies/imgui/imgui.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.s
+.PHONY : dependencies/imgui/imgui.cpp.s
+
+dependencies/imgui/imgui_demo.obj: dependencies/imgui/imgui_demo.cpp.obj
+.PHONY : dependencies/imgui/imgui_demo.obj
+
+# target to build an object file
+dependencies/imgui/imgui_demo.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj
+.PHONY : dependencies/imgui/imgui_demo.cpp.obj
+
+dependencies/imgui/imgui_demo.i: dependencies/imgui/imgui_demo.cpp.i
+.PHONY : dependencies/imgui/imgui_demo.i
+
+# target to preprocess a source file
+dependencies/imgui/imgui_demo.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.i
+.PHONY : dependencies/imgui/imgui_demo.cpp.i
+
+dependencies/imgui/imgui_demo.s: dependencies/imgui/imgui_demo.cpp.s
+.PHONY : dependencies/imgui/imgui_demo.s
+
+# target to generate assembly for a file
+dependencies/imgui/imgui_demo.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.s
+.PHONY : dependencies/imgui/imgui_demo.cpp.s
+
+dependencies/imgui/imgui_draw.obj: dependencies/imgui/imgui_draw.cpp.obj
+.PHONY : dependencies/imgui/imgui_draw.obj
+
+# target to build an object file
+dependencies/imgui/imgui_draw.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj
+.PHONY : dependencies/imgui/imgui_draw.cpp.obj
+
+dependencies/imgui/imgui_draw.i: dependencies/imgui/imgui_draw.cpp.i
+.PHONY : dependencies/imgui/imgui_draw.i
+
+# target to preprocess a source file
+dependencies/imgui/imgui_draw.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.i
+.PHONY : dependencies/imgui/imgui_draw.cpp.i
+
+dependencies/imgui/imgui_draw.s: dependencies/imgui/imgui_draw.cpp.s
+.PHONY : dependencies/imgui/imgui_draw.s
+
+# target to generate assembly for a file
+dependencies/imgui/imgui_draw.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.s
+.PHONY : dependencies/imgui/imgui_draw.cpp.s
+
+dependencies/imgui/imgui_tables.obj: dependencies/imgui/imgui_tables.cpp.obj
+.PHONY : dependencies/imgui/imgui_tables.obj
+
+# target to build an object file
+dependencies/imgui/imgui_tables.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.obj
+.PHONY : dependencies/imgui/imgui_tables.cpp.obj
+
+dependencies/imgui/imgui_tables.i: dependencies/imgui/imgui_tables.cpp.i
+.PHONY : dependencies/imgui/imgui_tables.i
+
+# target to preprocess a source file
+dependencies/imgui/imgui_tables.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.i
+.PHONY : dependencies/imgui/imgui_tables.cpp.i
+
+dependencies/imgui/imgui_tables.s: dependencies/imgui/imgui_tables.cpp.s
+.PHONY : dependencies/imgui/imgui_tables.s
+
+# target to generate assembly for a file
+dependencies/imgui/imgui_tables.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.s
+.PHONY : dependencies/imgui/imgui_tables.cpp.s
+
+dependencies/imgui/imgui_widgets.obj: dependencies/imgui/imgui_widgets.cpp.obj
+.PHONY : dependencies/imgui/imgui_widgets.obj
+
+# target to build an object file
+dependencies/imgui/imgui_widgets.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.obj
+.PHONY : dependencies/imgui/imgui_widgets.cpp.obj
+
+dependencies/imgui/imgui_widgets.i: dependencies/imgui/imgui_widgets.cpp.i
+.PHONY : dependencies/imgui/imgui_widgets.i
+
+# target to preprocess a source file
+dependencies/imgui/imgui_widgets.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.i
+.PHONY : dependencies/imgui/imgui_widgets.cpp.i
+
+dependencies/imgui/imgui_widgets.s: dependencies/imgui/imgui_widgets.cpp.s
+.PHONY : dependencies/imgui/imgui_widgets.s
+
+# target to generate assembly for a file
+dependencies/imgui/imgui_widgets.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.s
+.PHONY : dependencies/imgui/imgui_widgets.cpp.s
+
 src/optiscan.obj: src/optiscan.cpp.obj
 .PHONY : src/optiscan.obj
 
@@ -161,6 +329,27 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... OptiScan
+	@echo ... dependencies/imgui/backends/imgui_impl_glfw.obj
+	@echo ... dependencies/imgui/backends/imgui_impl_glfw.i
+	@echo ... dependencies/imgui/backends/imgui_impl_glfw.s
+	@echo ... dependencies/imgui/backends/imgui_impl_opengl3.obj
+	@echo ... dependencies/imgui/backends/imgui_impl_opengl3.i
+	@echo ... dependencies/imgui/backends/imgui_impl_opengl3.s
+	@echo ... dependencies/imgui/imgui.obj
+	@echo ... dependencies/imgui/imgui.i
+	@echo ... dependencies/imgui/imgui.s
+	@echo ... dependencies/imgui/imgui_demo.obj
+	@echo ... dependencies/imgui/imgui_demo.i
+	@echo ... dependencies/imgui/imgui_demo.s
+	@echo ... dependencies/imgui/imgui_draw.obj
+	@echo ... dependencies/imgui/imgui_draw.i
+	@echo ... dependencies/imgui/imgui_draw.s
+	@echo ... dependencies/imgui/imgui_tables.obj
+	@echo ... dependencies/imgui/imgui_tables.i
+	@echo ... dependencies/imgui/imgui_tables.s
+	@echo ... dependencies/imgui/imgui_widgets.obj
+	@echo ... dependencies/imgui/imgui_widgets.i
+	@echo ... dependencies/imgui/imgui_widgets.s
 	@echo ... src/optiscan.obj
 	@echo ... src/optiscan.i
 	@echo ... src/optiscan.s

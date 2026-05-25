@@ -8,6 +8,13 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/backends/imgui_impl_glfw.cpp" "CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.obj" "gcc" "CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.obj.d"
+  "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/backends/imgui_impl_opengl3.cpp" "CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj" "gcc" "CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj.d"
+  "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/imgui.cpp" "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj" "gcc" "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj.d"
+  "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/imgui_demo.cpp" "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj" "gcc" "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj.d"
+  "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/imgui_draw.cpp" "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj" "gcc" "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj.d"
+  "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/imgui_tables.cpp" "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.obj" "gcc" "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.obj.d"
+  "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/imgui_widgets.cpp" "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.obj" "gcc" "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.obj.d"
   "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/src/optiscan.cpp" "CMakeFiles/OptiScan.dir/src/optiscan.cpp.obj" "gcc" "CMakeFiles/OptiScan.dir/src/optiscan.cpp.obj.d"
   )
 

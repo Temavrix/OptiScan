@@ -6,6 +6,10 @@
 #include <string>
 #include <fstream>
 #include <vector>
+#include "imgui.h"
+#include "backends/imgui_impl_glfw.h"
+#include "backends/imgui_impl_opengl3.h"
+#include <GLFW/glfw3.h>
 
 //linking Windows libraries.
 #pragma comment(lib,"wlanapi.lib") //Contains Wi-Fi API implementations
@@ -25,7 +29,37 @@ struct Cell {
     bool active;
 };
 
-int mapping(){
+GLuint matToTexture(const cv::Mat& mat)
+{
+    cv::Mat rgbImage;
+    cv::cvtColor(mat, rgbImage, cv::COLOR_BGR2RGB);
+
+    GLuint textureID;
+    glGenTextures(1, &textureID);
+
+    glBindTexture(GL_TEXTURE_2D, textureID);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    glTexImage2D(
+        GL_TEXTURE_2D,
+        0,
+        GL_RGB,
+        rgbImage.cols,
+        rgbImage.rows,
+        0,
+        GL_RGB,
+        GL_UNSIGNED_BYTE,
+        rgbImage.data
+    );
+
+    glBindTexture(GL_TEXTURE_2D, 0);
+
+    return textureID;
+}
+
+GLuint mapping(){
     const int ROWS = 5;
     const int COLS = 7;
     const int SCALE = 100;
@@ -48,15 +82,13 @@ int mapping(){
     int rssitest;
     int statustest;
 
-    //grid[0][1] = {2, -35, true};
-    //grid[1][3] = {11, -55, true};
-    //grid[2][4] = {19, -70, true};
-    //grid[4][0] = {29, -85, true};
-
     while (file >> roomtest >> rssitest >> statustest) {
-        int a = (roomtest / 7);
-        int b = (roomtest % 7)-1;
-        grid[a][b] = {roomtest, rssitest, true};
+        int a = (roomtest - 1) / COLS;
+        int b = (roomtest - 1) % COLS;
+        if (a >= 0 && a < ROWS && b >= 0 && b < COLS)
+        {
+            grid[a][b] = {roomtest, rssitest, true};
+        }
     }
 
     file.close();
@@ -137,9 +169,8 @@ int mapping(){
         }
     }
 
-    cv::imshow("Smooth WiFi Heatmap", colored);
-    cv::waitKey(0);
-    return 0;
+    GLuint texture = matToTexture(finalImage);
+    return texture;
 }
 
 
@@ -241,7 +272,6 @@ void scan(std::string pos){
                     rooms.push_back(temp);
                 }
 
-                file.close();
                 std::ofstream outFile("rssi.txt");
 
                 // Add new room if not found
@@ -283,45 +313,138 @@ void scan(std::string pos){
 
 
 
-int main(){
+int main()
+{
+    // Initialize GLFW
+    if (!glfwInit())
+    {
+        std::cout << "Failed to initialize GLFW\n";
+        return -1;
+    }
 
-    std::cout << "Floor Plan: " << std::endl;
-    std::cout << "___________________________________________" << std::endl;
-    std::cout << "|  1  |  2  |  3  |  4  |  5  |  6  |  7  |" << std::endl;
-    std::cout << "-------------------------------------------" << std::endl;
-    std::cout << "|  8  |  9  |  10 |  11 |  12 |  13 |  14 |" << std::endl;
-    std::cout << "-------------------------------------------" << std::endl;
-    std::cout << "|  15 |  16 |  17 |  18 |  19 |  10 |  21 |" << std::endl;
-    std::cout << "-------------------------------------------" << std::endl;
-    std::cout << "|  22 |  23 |  24 |  25 |  26 |  27 |  28 |" << std::endl;
-    std::cout << "-------------------------------------------" << std::endl;
-    std::cout << "|  29 |  30 |  31 |  32 |  33 |  34 |  35 |" << std::endl;
-    std::cout << "-------------------------------------------" << std::endl;
+    // OpenGL version
+    const char* glsl_version = "#version 130";
 
-    while(true){
-        std::cout << "Enter room number" << std::endl;
-        std::cout << "Enter '0' to exit" << std::endl;
-        std::cout << "Enter '100' for visualization" << std::endl;
-        std::cout << "Enter '200' to clear history" << std::endl;
-        std::cin >> input;
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 
-        if (input == "0") {
-            break; // Exit the loop if the user types '0'
+    glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
+
+    GLFWwindow* window = glfwCreateWindow( 1280, 720, "Optiscan", nullptr, nullptr);
+
+    if (window == nullptr)
+    {
+        std::cout << "Failed to create GLFW window\n";
+        glfwTerminate();
+        return -1;
+    }
+
+    glfwMakeContextCurrent(window);
+    glfwSwapInterval(1);
+
+    // Setup ImGui
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+
+    ImGuiIO& io = ImGui::GetIO();
+    (void)io;
+
+    ImGui::StyleColorsDark();
+
+    // Initialize backends
+    ImGui_ImplGlfw_InitForOpenGL(window, true);
+    ImGui_ImplOpenGL3_Init(glsl_version);
+
+    // Main loop
+    while (!glfwWindowShouldClose(window))
+    {
+        glfwPollEvents();
+        static int number = 0;
+        GLuint heatmapTexture;
+        ImVec2 windowSize(320, 320);
+        ImVec2 windowSizeone(320, 400);
+        ImVec2 windowSizetwo(970, 720);
+
+        // Start frame
+        ImGui_ImplOpenGL3_NewFrame();
+        ImGui_ImplGlfw_NewFrame();
+        ImGui::NewFrame();
+
+        // UI
+        // Window 1
+        ImGui::SetNextWindowPos(ImVec2(0, 0), ImGuiCond_Always);
+        ImGui::SetNextWindowSize(windowSize, ImGuiCond_Always);
+        ImGui::Begin("Floor Plan", nullptr, ImGuiWindowFlags_NoResize);
+        ImGui::Text("Floor Plan: ");
+        ImGui::Text("___________________________________________" );
+        ImGui::Text("|  1  |  2  |  3  |  4  |  5  |  6  |  7  |" );
+        ImGui::Text("-------------------------------------------" );
+        ImGui::Text("|  8  |  9  |  10 |  11 |  12 |  13 |  14 |" );
+        ImGui::Text("-------------------------------------------" );
+        ImGui::Text("|  15 |  16 |  17 |  18 |  19 |  10 |  21 |" );
+        ImGui::Text("-------------------------------------------" );
+        ImGui::Text("|  22 |  23 |  24 |  25 |  26 |  27 |  28 |" );
+        ImGui::Text("-------------------------------------------" );
+        ImGui::Text("|  29 |  30 |  31 |  32 |  33 |  34 |  35 |" );
+        ImGui::Text("-------------------------------------------" );
+        ImGui::End();
+
+
+        // Window 2
+        ImGui::SetNextWindowPos(ImVec2(0, 320), ImGuiCond_Always);
+        ImGui::SetNextWindowSize(windowSizeone, ImGuiCond_Always);
+        ImGui::Begin("Settings", nullptr, ImGuiWindowFlags_NoResize);
+        ImGui::Text("Choose room number");
+        ImGui::InputInt("Number", &number);
+        if (ImGui::Button("Scan Now")){
+            if(number <= 35){
+                scan(std::to_string(number));
+                heatmapTexture = mapping();
+            } else {
+                std::cout << "wrong" << std::endl;
+            }
         }
 
-        else if (input == "100"){
-            mapping();
-        }
-
-        else if (input == "200"){
+        if(ImGui::Button("Reset Recordings")){
             std::ofstream file("rssi.txt");
             file.close();
         }
+        ImGui::End();
 
-        else {
-            scan(input);
-        }
+
+        // Window 3
+        ImGui::SetNextWindowPos(ImVec2(320, 0), ImGuiCond_Always);
+        ImGui::SetNextWindowSize(windowSizetwo, ImGuiCond_Always);
+        ImGui::Begin("WiFi Heatmap", nullptr, ImGuiWindowFlags_NoResize);
+        ImGui::Image(
+            (ImTextureID)(intptr_t)heatmapTexture,
+            ImVec2(700, 500)
+        );
+        heatmapTexture = mapping();
+        ImGui::End();
+
+        // Render
+        ImGui::Render();
+
+        int display_w, display_h;
+        glfwGetFramebufferSize(window, &display_w, &display_h);
+
+        glViewport(0, 0, display_w, display_h);
+        glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+        glfwSwapBuffers(window);
     }
+
+    // Cleanup
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
+
+    glfwDestroyWindow(window);
+    glfwTerminate();
 
     return 0;
 }

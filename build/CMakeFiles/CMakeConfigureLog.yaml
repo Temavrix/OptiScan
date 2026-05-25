@@ -633,3 +633,45 @@ events:
       Running the CXX compiler's linker: "C:/msys64/ucrt64/x86_64-w64-mingw32/bin/ld.exe" "-v"
       GNU ld (GNU Binutils) 2.43.1
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/CheckCSourceCompiles.cmake:58 (cmake_check_source_compiles)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindThreads.cmake:97 (CHECK_C_SOURCE_COMPILES)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindThreads.cmake:163 (_threads_check_libc)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/CMakeFindDependencyMacro.cmake:76 (find_package)"
+      - "C:/msys64/ucrt64/lib/cmake/glfw3/glfw3Config.cmake:2 (find_dependency)"
+      - "CMakeLists.txt:7 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/build/CMakeFiles/CMakeScratch/TryCompile-avwi5l"
+      binary: "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/build/CMakeFiles/CMakeScratch/TryCompile-avwi5l"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/build/CMakeFiles/CMakeScratch/TryCompile-avwi5l'
+        
+        Run Build Command(s): C:/msys64/ucrt64/bin/cmake.exe -E env VERBOSE=1 C:/msys64/ucrt64/bin/mingw32-make.exe -f Makefile cmTC_ef99e/fast
+        C:/msys64/ucrt64/bin/mingw32-make.exe  -f CMakeFiles\\cmTC_ef99e.dir\\build.make CMakeFiles/cmTC_ef99e.dir/build
+        mingw32-make[1]: Entering directory 'C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/build/CMakeFiles/CMakeScratch/TryCompile-avwi5l'
+        Building C object CMakeFiles/cmTC_ef99e.dir/src.c.obj
+        C:\\msys64\\ucrt64\\bin\\gcc.exe -DCMAKE_HAVE_LIBC_PTHREAD   -o CMakeFiles\\cmTC_ef99e.dir\\src.c.obj -c C:\\Users\\Mahadhevha\\Downloads\\Temavrix\\TemavrixProjects\\OptiScan\\build\\CMakeFiles\\CMakeScratch\\TryCompile-avwi5l\\src.c
+        Linking C executable cmTC_ef99e.exe
+        C:\\msys64\\ucrt64\\bin\\cmake.exe -E cmake_link_script CMakeFiles\\cmTC_ef99e.dir\\link.txt --verbose=1
+        C:\\msys64\\ucrt64\\bin\\cmake.exe -E rm -f CMakeFiles\\cmTC_ef99e.dir/objects.a
+        C:\\msys64\\ucrt64\\bin\\ar.exe qc CMakeFiles\\cmTC_ef99e.dir/objects.a @CMakeFiles\\cmTC_ef99e.dir\\objects1.rsp
+        C:\\msys64\\ucrt64\\bin\\gcc.exe -Wl,--whole-archive CMakeFiles\\cmTC_ef99e.dir/objects.a -Wl,--no-whole-archive -o cmTC_ef99e.exe -Wl,--out-implib,libcmTC_ef99e.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\\cmTC_ef99e.dir\\linkLibs.rsp
+        mingw32-make[1]: Leaving directory 'C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/build/CMakeFiles/CMakeScratch/TryCompile-avwi5l'
+        
+      exitCode: 0
+...
