@@ -9,6 +9,7 @@
 #include "imgui.h"
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
+#include "misc/cpp/imgui_stdlib.h"
 #include <GLFW/glfw3.h>
 
 //linking Windows libraries.
@@ -16,6 +17,8 @@
 #pragma comment(lib,"ole32.lib") //Required internally by WLAN API
 std::string input;
 using namespace std;
+static std::string terminalText;
+static bool scrollToBottom = false;
 
 struct RoomData {
     std::string room;
@@ -28,6 +31,12 @@ struct Cell {
     int rssi;
     bool active;
 };
+
+void PrintToTerminal(const std::string& msg)
+{
+    terminalText += msg + "\n";
+    scrollToBottom = true;
+}
 
 GLuint matToTexture(const cv::Mat& mat)
 {
@@ -173,6 +182,53 @@ GLuint mapping(){
     return texture;
 }
 
+void predict(){
+    const int ROWS = 5;
+    const int COLS = 7;
+
+    std::ifstream f("rssi.txt");
+
+    int room;
+    int rssi;
+    int status;
+    int weight;
+    int wixi = 0;
+    float finalx;
+    int wiyi = 0;
+    float finaly;
+    int wi = 0;
+
+    std::string getroom;
+    while(f >> room >> rssi >> status){
+        rssi = 100 + rssi;
+        //std::cout << "room: " << room << " , rssi: " << rssi << std::endl;
+
+        int x = (room - 1) % COLS;
+        int y = (room - 1) / COLS;
+        std::cout << x << "," << y << std::endl;
+
+        wixi = wixi + (rssi * x);
+        wiyi = wiyi + (rssi * y); 
+        wi = wi + rssi;
+    }
+
+    //std::cout << "wixi: " << wixi << " , wiyi: " << wiyi << std::endl;
+    //std::cout << "wi: " << wi << std::endl;
+
+    finalx = (float) wixi / wi;
+    finaly = (float) wiyi / wi;
+    int bestX = round(finalx);
+    int bestY = round(finaly);
+
+    //std::cout << "room: " << bestX << " , room: " << bestY << std::endl;
+
+    int bestRoom = bestY * COLS + bestX + 1;
+
+    PrintToTerminal("Suggested room to place Modem: " + std::to_string(bestRoom));
+    
+    f.close();
+}
+
 
 void scan(std::string pos){
     HANDLE hClient = NULL; //reference/pointer to a Windows resource to store the Wi-Fi session handle
@@ -186,7 +242,7 @@ void scan(std::string pos){
 
     //Checks if function failed
     if (dwResult != ERROR_SUCCESS){
-        std::cout << "Failed to open WLAN handle\n";
+        PrintToTerminal("Failed to open WLAN handle\n");
     }
 
     PWLAN_INTERFACE_INFO_LIST pIfList = NULL; //Will hold all Wi-Fi adapters/interfaces data
@@ -196,7 +252,7 @@ void scan(std::string pos){
 
     //Error check again and ensures interface enumeration worked.
     if (dwResult != ERROR_SUCCESS){
-        std::cout << "Failed to enumerate interfaces\n";
+        PrintToTerminal("Failed to enumerate interfaces\n");
         WlanCloseHandle(hClient,NULL); //Frees WLAN resources before exiting
     }
 
@@ -244,19 +300,17 @@ void scan(std::string pos){
                 //This extracts signal quality.
                 //wlanAssociationAttributes Contains Wi-Fi connection details.
                 ULONG signalQuality = pConnectInfo->wlanAssociationAttributes.wlanSignalQuality;
-                std::cout << "Measuring Iteration: " << i << std::endl;
-                //Print Interface Name
-                std::wcout << L"WiFi Interface: " << pIfInfo->strInterfaceDescription << std::endl;
+                PrintToTerminal("Measuring Iteration: " + std::to_string(i));
                 //Print RSSI value
-                std::cout << "RSSI: " << *pRssi << " dBm" << std::endl;
+                PrintToTerminal("RSSI: " + std::to_string(*pRssi) + " dBm");
                 //Print Signal Strength
-                std::cout << "Signal Strength: " << signalQuality << "%" << std::endl;
+                PrintToTerminal("Signal Strength: " + std::to_string(signalQuality) + "%");
                 //Free Connection Memory
                 WlanFreeMemory(pConnectInfo);
                 bool roomFound = false;
 
                 if (!file) {
-                    std::cout << "Failed to open file\n";
+                    PrintToTerminal("Failed to open file\n");
                 }
 
                 std::vector<RoomData> rooms;
@@ -282,7 +336,7 @@ void scan(std::string pos){
                     newRoom.status = 1;
                     rooms.push_back(newRoom);
                     if (!outFile) {
-                        std::cout << "Failed to write file\n";
+                        PrintToTerminal("Failed to write file\n");
                     }
                     for (const auto& room : rooms) {
                         outFile << room.room << " "  << room.rssi << " " << room.status << "\n";
@@ -290,14 +344,14 @@ void scan(std::string pos){
                 }
                 else {
                     if (!outFile) {
-                        std::cout << "Failed to write file\n";
+                        PrintToTerminal("Failed to write file\n");
                     }
                     for (const auto& room : rooms) {
                         outFile << room.room << " "  << room.rssi << " " << room.status << "\n";
                     }
                 }
                 outFile.close();
-                std::cout << "Room updated successfully\n";
+                PrintToTerminal("Room updated successfully\n");
             }
             //std::this_thread::sleep_for(5000ms);
         }
@@ -401,7 +455,7 @@ int main()
                 scan(std::to_string(number));
                 heatmapTexture = mapping();
             } else {
-                std::cout << "wrong" << std::endl;
+                PrintToTerminal("Choose below 36");
             }
         }
 
@@ -409,6 +463,16 @@ int main()
             std::ofstream file("rssi.txt");
             file.close();
         }
+
+        ImGui::BeginChild("ScrollRegion", ImVec2(0, -30), true);
+        ImGui::TextUnformatted(terminalText.c_str());
+        if (scrollToBottom)
+        {
+            ImGui::SetScrollHereY(1.0f);
+            scrollToBottom = false;
+        }
+
+        ImGui::EndChild();
         ImGui::End();
 
 
@@ -421,6 +485,9 @@ int main()
             ImVec2(700, 500)
         );
         heatmapTexture = mapping();
+        if(ImGui::Button("Find Optimal Modem Placement")){
+            predict();
+        }
         ImGui::End();
 
         // Render
