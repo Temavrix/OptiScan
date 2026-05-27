@@ -11,6 +11,11 @@
 #include "backends/imgui_impl_opengl3.h"
 #include "misc/cpp/imgui_stdlib.h"
 #include <GLFW/glfw3.h>
+#include <atomic>
+#include <mutex>
+#include <chrono>
+#include <cmath>
+#include <algorithm>
 
 //linking Windows libraries.
 #pragma comment(lib,"wlanapi.lib") //Contains Wi-Fi API implementations
@@ -19,6 +24,12 @@ std::string input;
 using namespace std;
 static std::string terminalText;
 static bool scrollToBottom = false;
+
+std::vector<float> g_rssiSpectrum(512, -90.0f);
+
+std::mutex g_rssiMutex;
+
+std::atomic<bool> g_running = true;
 
 struct RoomData {
     std::string room;
@@ -31,6 +42,134 @@ struct Cell {
     int rssi;
     bool active;
 };
+
+static std::vector<float> spectrum(512);
+
+// ----------------------------------------------------
+// Generate fake RF spectrum
+// Replace this later with FFT data
+// ----------------------------------------------------
+void UpdateSpectrum(float time)
+{
+    for (int i = 0; i < spectrum.size(); i++)
+    {
+        float x = (float)i / spectrum.size();
+
+        // Base noise floor
+        float value = 5.0f + (rand() % 15);
+
+        // Large signal groups
+        value += 70.0f * expf(-powf(x - 0.15f, 2) * 250.0f);
+        value += 90.0f * expf(-powf(x - 0.50f, 2) * 120.0f);
+        value += 75.0f * expf(-powf(x - 0.75f, 2) * 180.0f);
+
+        // Spikes
+        value += 40.0f * fabs(sinf(x * 100 + time * 4));
+        value += 20.0f * fabs(cosf(x * 70 - time * 2));
+
+        // Random peaks
+        if (rand() % 30 == 0)
+            value += 50;
+
+        spectrum[i] = std::clamp(value, 0.0f, 100.0f);
+    }
+}
+
+// ----------------------------------------------------
+// Draw SDR-style spectrum
+// ----------------------------------------------------
+void DrawRSSIGraph(ImVec2 size)
+{
+    ImDrawList* draw = ImGui::GetWindowDrawList();
+
+    ImVec2 pos = ImGui::GetCursorScreenPos();
+
+    float width  = size.x;
+    float height = size.y;
+
+    // Background
+    draw->AddRectFilled(
+        pos,
+        ImVec2(pos.x + width, pos.y + height),
+        IM_COL32(5, 8, 15, 255)
+    );
+
+    // Grid
+    for (int x = 0; x <= 10; x++)
+    {
+        float xx = pos.x + (width / 10.0f) * x;
+
+        draw->AddLine(
+            ImVec2(xx, pos.y),
+            ImVec2(xx, pos.y + height),
+            IM_COL32(40, 60, 90, 120)
+        );
+    }
+
+    for (int y = 0; y <= 8; y++)
+    {
+        float yy = pos.y + (height / 8.0f) * y;
+
+        draw->AddLine(
+            ImVec2(pos.x, yy),
+            ImVec2(pos.x + width, yy),
+            IM_COL32(40, 60, 90, 120)
+        );
+    }
+
+    std::vector<float> localData;
+
+    {
+        std::lock_guard<std::mutex> lock(g_rssiMutex);
+        localData = g_rssiSpectrum;
+    }
+
+    for (int i = 0; i < localData.size() - 1; i++)
+    {
+        float rssi1 = localData[i];
+        float rssi2 = localData[i + 1];
+
+        // Convert RSSI (-100 to -30) to normalized height
+        float norm1 = (rssi1 + 100.0f) / 70.0f;
+        float norm2 = (rssi2 + 100.0f) / 70.0f;
+
+        norm1 = std::clamp(norm1, 0.0f, 1.0f);
+        norm2 = std::clamp(norm2, 0.0f, 1.0f);
+
+        float x1 = pos.x + ((float)i / localData.size()) * width;
+        float x2 = pos.x + ((float)(i + 1) / localData.size()) * width;
+
+        float y1 = pos.y + height - norm1 * height;
+        float y2 = pos.y + height - norm2 * height;
+
+        // Red/yellow fill
+        draw->AddRectFilledMultiColor(
+            ImVec2(x1, y1),
+            ImVec2(x2, pos.y + height),
+            IM_COL32(255, 0, 0, 180),
+            IM_COL32(255, 120, 0, 180),
+            IM_COL32(0, 255, 0, 0),
+            IM_COL32(0, 255, 0, 0)
+        );
+
+        // Green spectrum line
+        draw->AddLine(
+            ImVec2(x1, y1),
+            ImVec2(x2, y2),
+            IM_COL32(0, 255, 0, 255),
+            2.0f
+        );
+    }
+
+    // Border
+    draw->AddRect(
+        pos,
+        ImVec2(pos.x + width, pos.y + height),
+        IM_COL32(100, 150, 255, 100)
+    );
+
+    ImGui::Dummy(size);
+}
 
 void PrintToTerminal(const std::string& msg)
 {
@@ -134,8 +273,8 @@ GLuint mapping(){
     cv::Mat colored;
     cv::applyColorMap(heatLarge,colored,cv::COLORMAP_TURBO);
 
-    // Blend with gray background
-    cv::Mat finalImage(colored.size(),CV_8UC3,cv::Scalar(128,128,128));
+    // Blend with Black  background
+    cv::Mat finalImage(colored.size(), CV_8UC3, cv::Scalar(0,0,0));
 
     // Optional: draw grid lines
     for(int i = 0; i <= ROWS; i++) {
@@ -163,13 +302,13 @@ GLuint mapping(){
         for(int x = 0; x < colored.cols; x++) {
             float alpha = maskLarge.at<uchar>(y,x) / 255.0f;
             cv::Vec3b heatPixel =colored.at<cv::Vec3b>(y,x);
-            cv::Vec3b grayPixel(128,128,128);
+            cv::Vec3b blackPixel(0,0,0);
             cv::Vec3b result;
 
             for(int c = 0; c < 3; c++) {
                 result[c] =
                     static_cast<uchar>(
-                        grayPixel[c] * (1.0f - alpha) +
+                        blackPixel[c] * (1.0f - alpha) +
                         heatPixel[c] * alpha
                     );
             }
@@ -205,7 +344,7 @@ void predict(){
 
         int x = (room - 1) % COLS;
         int y = (room - 1) / COLS;
-        std::cout << x << "," << y << std::endl;
+        //std::cout << x << "," << y << std::endl;
 
         wixi = wixi + (rssi * x);
         wiyi = wiyi + (rssi * y); 
@@ -365,6 +504,106 @@ void scan(std::string pos){
 
 }
 
+void RSSIWorker()
+{
+
+    while (g_running){
+
+        HANDLE hClient = NULL; //reference/pointer to a Windows resource to store the Wi-Fi session handle
+        DWORD dwVersion = 0; //Windows unsigned 32-bit integer type to stores WLAN API version
+        DWORD dwResult = 0; //Stores success/error codes from API calls
+        DWORD dwResultone = 0; 
+        LONG* pRssi = NULL; //Stores RSSI value
+
+        //connects your program to the Windows Wi-Fi service
+        dwResult = WlanOpenHandle(2, NULL, &dwVersion, &hClient);
+
+        //Checks if function failed
+        if (dwResult != ERROR_SUCCESS){
+            PrintToTerminal("Failed to open WLAN handle\n");
+        }
+
+        PWLAN_INTERFACE_INFO_LIST pIfList = NULL; //Will hold all Wi-Fi adapters/interfaces data
+
+        //Asks Windows to give all Wi-Fi interfaces
+        dwResult = WlanEnumInterfaces( hClient, NULL, &pIfList);
+
+        //Error check again and ensures interface enumeration worked.
+        if (dwResult != ERROR_SUCCESS){
+            PrintToTerminal("Failed to enumerate interfaces\n");
+            WlanCloseHandle(hClient,NULL); //Frees WLAN resources before exiting
+        }
+
+        //Loop through interfaces
+        //Iterates through every Wi-Fi adapter.
+        //pIfList->dwNumberOfItems is Structure member containing total interfaces.
+        for (unsigned int i = 0; i < pIfList->dwNumberOfItems; i++) {
+
+            //Gets current adapter information.
+            PWLAN_INTERFACE_INFO pIfInfo = &pIfList->InterfaceInfo[i];
+
+            //Will store current Wi-Fi connection details.
+            WLAN_CONNECTION_ATTRIBUTES* pConnectInfo = NULL;
+            DWORD dataSize = 0; //Stores returned data size.
+            WLAN_OPCODE_VALUE_TYPE opCode; //Stores query result type.
+
+
+            //asks Windows to tell about the current Wi-Fi connection.
+            dwResult = WlanQueryInterface(
+                hClient,
+                &pIfInfo->InterfaceGuid,
+                wlan_intf_opcode_rssi,
+                NULL,
+                &dataSize,
+                (PVOID*)&pRssi,
+                &opCode
+            );
+
+            //asks windows to measure RSSI value
+            dwResultone = WlanQueryInterface(
+            hClient,
+            &pIfInfo->InterfaceGuid,
+            wlan_intf_opcode_current_connection,
+            NULL,
+            &dataSize,
+            (PVOID*)&pConnectInfo,
+            &opCode
+            );
+
+            //Check Query Success and Proceeds only if Wi-Fi query worked.
+            if (dwResult == ERROR_SUCCESS  && dwResultone == ERROR_SUCCESS) {
+                // Signal quality (0 - 100)
+                //This extracts signal quality.
+                //wlanAssociationAttributes Contains Wi-Fi connection details.
+                ULONG signalQuality = pConnectInfo->wlanAssociationAttributes.wlanSignalQuality;
+                //Print RSSI value
+                {
+                    std::lock_guard<std::mutex> lock(g_rssiMutex);
+
+                    // Scroll left
+                    for (size_t i = 0; i < g_rssiSpectrum.size() - 1; i++)
+                    {
+                        g_rssiSpectrum[i] = g_rssiSpectrum[i + 1];
+                    }
+
+                    // Insert newest RSSI
+                    g_rssiSpectrum.back() = (float)(*pRssi);
+                }
+                //Free Connection Memory
+                WlanFreeMemory(pConnectInfo);
+            }
+        }
+
+        //Cleanup interface memory.
+        if (pIfList != NULL)
+            WlanFreeMemory(pIfList);
+        //Ends WLAN session.
+        WlanCloseHandle(hClient, NULL);
+
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    }
+}
+
 
 
 int main()
@@ -381,9 +620,7 @@ int main()
 
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-
     glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
-
     GLFWwindow* window = glfwCreateWindow( 1280, 720, "Optiscan", nullptr, nullptr);
 
     if (window == nullptr)
@@ -405,9 +642,13 @@ int main()
 
     ImGui::StyleColorsDark();
 
+    // Start background thread
+    std::thread rssiThread(RSSIWorker);
+
     // Initialize backends
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init(glsl_version);
+    bool heatmapNeedsUpdate = true;
 
     // Main loop
     while (!glfwWindowShouldClose(window))
@@ -418,6 +659,7 @@ int main()
         ImVec2 windowSize(320, 320);
         ImVec2 windowSizeone(320, 400);
         ImVec2 windowSizetwo(970, 720);
+        float time = (float)ImGui::GetTime();
 
         // Start frame
         ImGui_ImplOpenGL3_NewFrame();
@@ -462,6 +704,8 @@ int main()
         if(ImGui::Button("Reset Recordings")){
             std::ofstream file("rssi.txt");
             file.close();
+            heatmapTexture = mapping();
+            heatmapNeedsUpdate = false;
         }
 
         ImGui::BeginChild("ScrollRegion", ImVec2(0, -30), true);
@@ -482,12 +726,18 @@ int main()
         ImGui::Begin("WiFi Heatmap", nullptr, ImGuiWindowFlags_NoResize);
         ImGui::Image(
             (ImTextureID)(intptr_t)heatmapTexture,
-            ImVec2(700, 500)
+            ImVec2(900, 500)
         );
-        heatmapTexture = mapping();
+        
+        if (heatmapNeedsUpdate) {
+            heatmapTexture = mapping();
+            heatmapNeedsUpdate = false;
+        }
         if(ImGui::Button("Find Optimal Modem Placement")){
             predict();
         }
+        UpdateSpectrum(ImGui::GetTime());
+        DrawRSSIGraph(ImVec2(900, 150));
         ImGui::End();
 
         // Render
@@ -503,6 +753,13 @@ int main()
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
         glfwSwapBuffers(window);
+    }
+
+    // Stop worker thread
+    g_running = false;
+
+    if (rssiThread.joinable()){
+        rssiThread.join();
     }
 
     // Cleanup

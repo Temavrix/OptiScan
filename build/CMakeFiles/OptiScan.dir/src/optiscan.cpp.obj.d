@@ -578,4 +578,5 @@ CMakeFiles/OptiScan.dir/src/optiscan.cpp.obj: \
  C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/backends/imgui_impl_glfw.h \
  C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/backends/imgui_impl_opengl3.h \
  C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/misc/cpp/imgui_stdlib.h \
- C:/msys64/ucrt64/include/GLFW/glfw3.h C:/msys64/ucrt64/include/GL/gl.h
+ C:/msys64/ucrt64/include/GLFW/glfw3.h C:/msys64/ucrt64/include/GL/gl.h \
+ C:/msys64/ucrt64/include/c++/14.2.0/atomic

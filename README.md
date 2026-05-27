@@ -1,22 +1,62 @@
 # OptiScan
 
-###### A WiFi optimization and heatmap visualization tool  
+###### An open-source WiFi optimization and heatmap visualization tool  
 
-[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/Temavrix/NexaView) [![Documentation Status](https://readthedocs.org/projects/ansicolortags/badge/?version=latest)](https://github.com/Temavrix/NexaView) [![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/Temavrix/NexaView/issues)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/Temavrix/OptiScan) [![Documentation Status](https://readthedocs.org/projects/ansicolortags/badge/?version=latest)](https://github.com/Temavrix/OptiScan) [![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/Temavrix/OptiScan/issues)
 
 Please consider donating some money to our organization to help fund this project:  
 <a href="https://buymeacoffee.com/mahadhevha" target="_blank">
     <img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" height="30"/>
 </a>
 
-
 <img width="200" alt="Image" src="https://github.com/user-attachments/assets/407bb3c3-82a6-470a-88ab-b0192e5d23c1" />
+
+
+
+## Table Of Contents
+- [What's New?](#whats-new)
+- [Introducing OptiScan](#introducing-optiscan)
+- [Running OptiScan On Your Computer](#running-optiscan-on-your-computer)
+- [Optimized Modem Placement](#optimized-modem-placement)
+- [Issues](#issues)
+- [License](#license)
+
+
+
+## What's New?
+Here at Temavrix we are committed in keeping OptiScan up-to-date and up-to-speed with the growing tech solutions, services and algorithms. Hence this new commit includes:
+
+
+```
+OptiScan Changelogs:-
+
+ANNOUNCEMENT:- 
+
+1. Added RSSI tellemetry spectograph
+
+2. Made Heatmap background black
+
+Code Checks Manifest:-
+All Checks Status: ✅
+-----------------------------------------
+UX (User Experience) Checks: ✅
+BackEnd Code-FrontEnd UI Integration Checks: ✅
+(All evaluations are done by the R&D Department)
+
+Last Updated: 27-May-2026 15:35 HRS (Singapore Standard Time)
+Publisher: Temavrix
+```
+Keep up-to-date with what's happening on this repository by clicking the 'Star' and 'Watch' button on the top right corner of this repository.
+
+
+
 
 ## Introducing OptiScan
 OptiScan is a real-time Wi-Fi visualization tool built with C++.
 
 It monitors wireless signal strength (RSSI) and helps in Visualizing Wi-Fi coverage areas by using Color-coded signal strength mapping
 and applying Gaussian smoothing for cleaner gradients.
+
 
 
 ## Running OptiScan On Your Computer
@@ -39,23 +79,38 @@ Running:
 ```
 
 
+
 ## Optimized Modem Placement
 
-By using weighted average formula.
+By using weighted average formula we can calculate an approximate location of WiFi modem for optimal RSSI coverage throughout entire floor.
 
-### Weighted X
+Weighted X
+- x = (Σ wᵢxᵢ) / (Σ wᵢ)
 
-x = (Σ wᵢxᵢ) / (Σ wᵢ)
-
-### Weighted Y
-
-y = (Σ wᵢyᵢ) / (Σ wᵢ)
+Weighted Y
+- y = (Σ wᵢyᵢ) / (Σ wᵢ)
 
 Where:
-
 - wᵢ = room weight
 - xᵢ, yᵢ = room coordinates
 
-## Features RoadMap
-* Multi-Network Scanning by detecting nearby Wi-Fi networks
-* Historical session logging
+
+
+## Issues
+As this project is still in constant development, if you run into any issues while operating or have any suggestions or features, please feel free to drop by our [issues](https://github.com/Temavrix/OptiScan/issues) section and open a issue and we'll respond within 2-4 working days, Thank you for your understanding.
+
+
+## License
+IMPORTANT NOTE: Any User who are willing to Share or Re-Distribute OptiScan are kindly advised to:
+
+1. A link to this repository from the user's 'Modified program' README file. 
+
+This will be helpful for us as users will know it's original source and about our startup.
+Please also refer to LICENSE file for clarifications.  
+Thank you for your kind co-operation :-)
+
+
+OptiScan Copyright (C) Temavrix 2026  
+All Rights Reserved
+
+Version 0.5
