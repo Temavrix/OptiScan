@@ -9,7 +9,7 @@ Please consider donating some money to our organization to help fund this projec
     <img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" height="30"/>
 </a>
 
-<img width="200" alt="Image" src="https://github.com/user-attachments/assets/407bb3c3-82a6-470a-88ab-b0192e5d23c1" />
+<img width="200" alt="Image" src="https://github.com/user-attachments/assets/7ce16189-6957-4a43-88f5-f0a17998aff2" />
 
 
 
@@ -32,9 +32,7 @@ OptiScan Changelogs:-
 
 ANNOUNCEMENT:- 
 
-1. Added RSSI tellemetry spectograph
-
-2. Made Heatmap background black
+1. UI improvements
 
 Code Checks Manifest:-
 All Checks Status: ✅
@@ -43,7 +41,7 @@ UX (User Experience) Checks: ✅
 BackEnd Code-FrontEnd UI Integration Checks: ✅
 (All evaluations are done by the R&D Department)
 
-Last Updated: 27-May-2026 15:35 HRS (Singapore Standard Time)
+Last Updated: 28-May-2026 14:40 HRS (Singapore Standard Time)
 Publisher: Temavrix
 ```
 Keep up-to-date with what's happening on this repository by clicking the 'Star' and 'Watch' button on the top right corner of this repository.

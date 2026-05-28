@@ -1,4 +1,0 @@
-Makefile linguist-detectable=false
-makefile linguist-detectable=false
-GNUmakefile linguist-detectable=false
-*.mk linguist-detectable=false

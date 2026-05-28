@@ -45,10 +45,7 @@ struct Cell {
 
 static std::vector<float> spectrum(512);
 
-// ----------------------------------------------------
-// Generate fake RF spectrum
-// Replace this later with FFT data
-// ----------------------------------------------------
+
 void UpdateSpectrum(float time)
 {
     for (int i = 0; i < spectrum.size(); i++)
@@ -177,6 +174,8 @@ void PrintToTerminal(const std::string& msg)
     scrollToBottom = true;
 }
 
+
+
 GLuint matToTexture(const cv::Mat& mat)
 {
     cv::Mat rgbImage;
@@ -206,6 +205,8 @@ GLuint matToTexture(const cv::Mat& mat)
 
     return textureID;
 }
+
+
 
 GLuint mapping(){
     const int ROWS = 5;
@@ -244,12 +245,14 @@ GLuint mapping(){
     // Create low-resolution heat matrix
     cv::Mat heat(ROWS, COLS, CV_8UC1, cv::Scalar(0));
     cv::Mat mask(ROWS, COLS, CV_8UC1, cv::Scalar(0));
+    const int RSSI_MIN = -100;
+    const int RSSI_MAX = -30;
 
     for(int i = 0; i < ROWS; i++) {
         for(int j = 0; j < COLS; j++) {
             if(grid[i][j].active) {
                 int rssi = grid[i][j].rssi;
-                int intensity = std::clamp((rssi + 100) * 255 / 70,0,255);
+                int intensity = std::clamp((rssi - RSSI_MIN) * 255 / (RSSI_MAX - RSSI_MIN),0,255);
 
                 heat.at<uchar>(i, j) = intensity;
                 // Active measurement
@@ -321,6 +324,8 @@ GLuint mapping(){
     return texture;
 }
 
+
+
 void predict(){
     const int ROWS = 5;
     const int COLS = 7;
@@ -367,6 +372,7 @@ void predict(){
     
     f.close();
 }
+
 
 
 void scan(std::string pos){
@@ -501,12 +507,12 @@ void scan(std::string pos){
         WlanFreeMemory(pIfList);
     //Ends WLAN session.
     WlanCloseHandle(hClient, NULL);
-
 }
+
+
 
 void RSSIWorker()
 {
-
     while (g_running){
 
         HANDLE hClient = NULL; //reference/pointer to a Windows resource to store the Wi-Fi session handle
@@ -656,8 +662,8 @@ int main()
         glfwPollEvents();
         static int number = 0;
         GLuint heatmapTexture;
-        ImVec2 windowSize(320, 320);
-        ImVec2 windowSizeone(320, 400);
+        ImVec2 windowSize(320, 280);
+        ImVec2 windowSizeone(320, 440);
         ImVec2 windowSizetwo(970, 720);
         float time = (float)ImGui::GetTime();
 
@@ -677,7 +683,7 @@ int main()
         ImGui::Text("-------------------------------------------" );
         ImGui::Text("|  8  |  9  |  10 |  11 |  12 |  13 |  14 |" );
         ImGui::Text("-------------------------------------------" );
-        ImGui::Text("|  15 |  16 |  17 |  18 |  19 |  10 |  21 |" );
+        ImGui::Text("|  15 |  16 |  17 |  18 |  19 |  20 |  21 |" );
         ImGui::Text("-------------------------------------------" );
         ImGui::Text("|  22 |  23 |  24 |  25 |  26 |  27 |  28 |" );
         ImGui::Text("-------------------------------------------" );
@@ -687,7 +693,7 @@ int main()
 
 
         // Window 2
-        ImGui::SetNextWindowPos(ImVec2(0, 320), ImGuiCond_Always);
+        ImGui::SetNextWindowPos(ImVec2(0, 280), ImGuiCond_Always);
         ImGui::SetNextWindowSize(windowSizeone, ImGuiCond_Always);
         ImGui::Begin("Settings", nullptr, ImGuiWindowFlags_NoResize);
         ImGui::Text("Choose room number");
@@ -701,13 +707,6 @@ int main()
             }
         }
 
-        if(ImGui::Button("Reset Recordings")){
-            std::ofstream file("rssi.txt");
-            file.close();
-            heatmapTexture = mapping();
-            heatmapNeedsUpdate = false;
-        }
-
         ImGui::BeginChild("ScrollRegion", ImVec2(0, -30), true);
         ImGui::TextUnformatted(terminalText.c_str());
         if (scrollToBottom)
@@ -715,8 +714,14 @@ int main()
             ImGui::SetScrollHereY(1.0f);
             scrollToBottom = false;
         }
-
         ImGui::EndChild();
+
+        if(ImGui::Button("Reset Recordings")){
+            std::ofstream file("rssi.txt");
+            file.close();
+            heatmapTexture = mapping();
+            heatmapNeedsUpdate = false;
+        }
         ImGui::End();
 
 
@@ -736,8 +741,9 @@ int main()
         if(ImGui::Button("Find Optimal Modem Placement")){
             predict();
         }
+        ImGui::Text("RSSI Strength:");
         UpdateSpectrum(ImGui::GetTime());
-        DrawRSSIGraph(ImVec2(900, 150));
+        DrawRSSIGraph(ImVec2(900, 130));
         ImGui::End();
 
         // Render
@@ -745,11 +751,9 @@ int main()
 
         int display_w, display_h;
         glfwGetFramebufferSize(window, &display_w, &display_h);
-
         glViewport(0, 0, display_w, display_h);
         glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
-
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
         glfwSwapBuffers(window);
