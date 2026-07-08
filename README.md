@@ -1,4 +1,4 @@
-# OptiScan
+# OptiScan <img width="30" height="30" alt="Image" src="https://github.com/user-attachments/assets/b3c202ab-f5a6-41e3-adc2-8fa7c192c358" />
 
 ###### An open-source WiFi optimization and heatmap visualization tool  
 
@@ -32,7 +32,7 @@ OptiScan Changelogs:-
 
 ANNOUNCEMENT:- 
 
-1. UI and Performance improvements
+1. Performance improvements and Optimizations
 
 Code Checks Manifest:-
 All Checks Status: ✅
@@ -41,7 +41,7 @@ UX (User Experience) Checks: ✅
 BackEnd Code-FrontEnd UI Integration Checks: ✅
 (All evaluations are done by the R&D Department)
 
-Last Updated: 29-May-2026 13:20 HRS (Singapore Standard Time)
+Last Updated: 08-July-2026 23:20 HRS (Singapore Standard Time)
 Publisher: Temavrix
 ```
 Keep up-to-date with what's happening on this repository by clicking the 'Star' and 'Watch' button on the top right corner of this repository.
@@ -111,4 +111,4 @@ Thank you for your kind co-operation :-)
 OptiScan Copyright (C) Temavrix 2026  
 All Rights Reserved
 
-Version 0.5
+Version 0.8

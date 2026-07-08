@@ -20,6 +20,7 @@ set(IMGUI_SOURCES
 
 add_executable(OptiScan
     src/optiscan.cpp
+    resources.rc
     ${IMGUI_SOURCES}
 )
 

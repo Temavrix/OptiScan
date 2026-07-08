@@ -4,6 +4,24 @@ set(CMAKE_DEPENDS_IN_PROJECT_ONLY OFF)
 
 # The set of languages for which implicit dependencies are needed:
 set(CMAKE_DEPENDS_LANGUAGES
+  "RC"
+  )
+# The set of files for implicit dependencies of each language:
+set(CMAKE_DEPENDS_CHECK_RC
+  "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/resources.rc" "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/build/CMakeFiles/OptiScan.dir/resources.rc.obj"
+  )
+
+# Preprocessor definitions for this target.
+set(CMAKE_TARGET_DEFINITIONS_RC
+  "GLFW_DLL"
+  )
+
+# The include file search paths:
+set(CMAKE_RC_TARGET_INCLUDE_PATH
+  "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui"
+  "C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/backends"
+  "C:/msys64/ucrt64/include/opencv4"
+  "C:/msys64/ucrt64/include"
   )
 
 # The set of dependency files which are needed:

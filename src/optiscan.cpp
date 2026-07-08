@@ -28,6 +28,10 @@ std::mutex g_rssiMutex; //Protects shared RSSI data between threads
 
 std::atomic<bool> g_running = true; //Controls background worker thread
 
+HANDLE g_hClient = NULL;
+GUID g_wifiGuid;
+bool g_wifiReady = false;
+
 struct RoomData {
     std::string room;
     int rssi;
@@ -137,10 +141,13 @@ void DrawRSSIGraph(ImVec2 size)
     ImGui::Dummy(size);
 }
 
+std::mutex g_terminalMutex;
 
 //Prints text to the terminal in window 2
 void PrintToTerminal(const std::string& msg)
 {
+    std::lock_guard<std::mutex> lock(g_terminalMutex);
+
     terminalText += msg + "\n";
     scrollToBottom = true; //Triggers auto-scroll
 }
@@ -344,52 +351,79 @@ void predict(){
 
 
 
-//Gets current RSSI value to update heatmap
-void scan(std::string pos){
-    HANDLE hClient = NULL; //reference/pointer to a Windows resource to store the Wi-Fi session handle
-    DWORD dwVersion = 0; //Windows unsigned 32-bit integer type to stores WLAN API version
-    DWORD dwResult = 0; //Stores success/error codes from API calls
-    DWORD dwResultone = 0; 
-    LONG* pRssi = NULL; //Stores RSSI value
 
-    //connects your program to the Windows Wi-Fi service
-    dwResult = WlanOpenHandle(2, NULL, &dwVersion, &hClient);
+bool InitializeWiFi()
+{
+    DWORD version;
+    DWORD result;
 
-    //Checks if function failed
-    if (dwResult != ERROR_SUCCESS){
-        PrintToTerminal("Failed to open WLAN handle\n");
+    result = WlanOpenHandle(
+        2,
+        NULL,
+        &version,
+        &g_hClient
+    );
+
+    if(result != ERROR_SUCCESS)
+        return false;
+
+    PWLAN_INTERFACE_INFO_LIST pIfList = NULL;
+
+    result = WlanEnumInterfaces(
+        g_hClient,
+        NULL,
+        &pIfList
+    );
+
+    if(result != ERROR_SUCCESS)
+    {
+        WlanCloseHandle(g_hClient, NULL);
+        g_hClient = NULL;
+        return false;
     }
 
-    PWLAN_INTERFACE_INFO_LIST pIfList = NULL; //Will hold all Wi-Fi adapters/interfaces data
-
-    //Asks Windows to give all Wi-Fi interfaces
-    dwResult = WlanEnumInterfaces( hClient, NULL, &pIfList);
-
-    //Error check again and ensures interface enumeration worked.
-    if (dwResult != ERROR_SUCCESS){
-        PrintToTerminal("Failed to enumerate interfaces\n");
-        WlanCloseHandle(hClient,NULL); //Frees WLAN resources before exiting
+    if(pIfList->dwNumberOfItems == 0)
+    {
+        WlanFreeMemory(pIfList);
+        return false;
     }
 
-    //Loop through interfaces
-    //Iterates through every Wi-Fi adapter.
-    //pIfList->dwNumberOfItems is Structure member containing total interfaces.
-    for (unsigned int i = 0; i < pIfList->dwNumberOfItems; i++) {
+    for (DWORD i = 0; i < pIfList->dwNumberOfItems; i++)
+    {
+        if (pIfList->InterfaceInfo[i].isState ==
+            wlan_interface_state_connected)
+        {
+            g_wifiGuid =
+                pIfList->InterfaceInfo[i].InterfaceGuid;
 
-        //Gets current adapter information.
-        PWLAN_INTERFACE_INFO pIfInfo = &pIfList->InterfaceInfo[i];
+            g_wifiReady = true;
+            break;
+        }
+    }
 
-        //Will store current Wi-Fi connection details.
-        WLAN_CONNECTION_ATTRIBUTES* pConnectInfo = NULL;
-        DWORD dataSize = 0; //Stores returned data size.
-        WLAN_OPCODE_VALUE_TYPE opCode; //Stores query result type.
+    WlanFreeMemory(pIfList);
 
-        std::ifstream file("rssi.txt");
+    g_wifiReady = true;
 
-        //asks Windows to tell about the current Wi-Fi connection.
-        dwResult = WlanQueryInterface(
-            hClient,
-            &pIfInfo->InterfaceGuid,
+    return true;
+}
+
+
+
+LONG GetRSSI()
+{
+    if(!g_wifiReady)
+        return -100;
+
+    LONG* pRssi = NULL;
+
+    DWORD dataSize;
+    WLAN_OPCODE_VALUE_TYPE opCode;
+
+    DWORD result =
+        WlanQueryInterface(
+            g_hClient,
+            &g_wifiGuid,
             wlan_intf_opcode_rssi,
             NULL,
             &dataSize,
@@ -397,76 +431,115 @@ void scan(std::string pos){
             &opCode
         );
 
-        //asks windows to measure RSSI value
-        dwResultone = WlanQueryInterface(
-           hClient,
-           &pIfInfo->InterfaceGuid,
-           wlan_intf_opcode_current_connection,
-           NULL,
-           &dataSize,
-           (PVOID*)&pConnectInfo,
-           &opCode
+    if(result != ERROR_SUCCESS)
+        return -100;
+
+    LONG rssi = *pRssi;
+
+    WlanFreeMemory(pRssi);
+
+    return rssi;
+}
+
+
+
+ULONG GetSignalQuality()
+{
+    if(!g_wifiReady)
+        return 0;
+
+    WLAN_CONNECTION_ATTRIBUTES* pInfo = NULL;
+
+    DWORD dataSize;
+    WLAN_OPCODE_VALUE_TYPE opCode;
+
+    DWORD result =
+        WlanQueryInterface(
+            g_hClient,
+            &g_wifiGuid,
+            wlan_intf_opcode_current_connection,
+            NULL,
+            &dataSize,
+            (PVOID*)&pInfo,
+            &opCode
         );
 
-        //Check Query Success and Proceeds only if Wi-Fi query worked.
-        if (dwResult == ERROR_SUCCESS  && dwResultone == ERROR_SUCCESS) {
-            // Signal quality (0 - 100)
-            //This extracts signal quality.
-            //wlanAssociationAttributes Contains Wi-Fi connection details.
-            ULONG signalQuality = pConnectInfo->wlanAssociationAttributes.wlanSignalQuality;
-            //Print RSSI value
-            PrintToTerminal("RSSI: " + std::to_string(*pRssi) + " dBm");
-            //Print Signal Strength
-            PrintToTerminal("Signal Strength: " + std::to_string(signalQuality) + "%");
-            //Free Connection Memory
-            WlanFreeMemory(pConnectInfo);
-            WlanFreeMemory(pRssi);
-            bool roomFound = false;
+    if(result != ERROR_SUCCESS)
+        return 0;
 
-            if (!file) {
-                PrintToTerminal("Failed to open file\n");
-            }
+    ULONG quality =
+        pInfo->wlanAssociationAttributes
+            .wlanSignalQuality;
 
-            std::vector<RoomData> rooms;
-            RoomData temp;
+    WlanFreeMemory(pInfo);
 
-            // Read all data
-            while (file >> temp.room >> temp.rssi >> temp.status) {
-                // Update matching room
-                if (temp.room == pos) {
-                    temp.rssi = *pRssi;
-                    roomFound = true;
-                }
-                rooms.push_back(temp);
-            }
-            file.close();
+    return quality;
+}
 
-            std::ofstream outFile("rssi.txt");
 
-            // Add new room if not found
-            if (!roomFound) {
-                RoomData newRoom;
-                newRoom.room = pos;
-                newRoom.rssi = *pRssi;
-                newRoom.status = 1;
-                rooms.push_back(newRoom);
-                if (!outFile) {
-                    PrintToTerminal("Failed to locate file\n");
-                }
-                for (const auto& room : rooms) {
-                    outFile << room.room << " "  << room.rssi << " " << room.status << "\n";
-                }
-            }
-            outFile.close();
-            PrintToTerminal("Room updated successfully\n");
-        }
+
+
+
+//Gets current RSSI value to update heatmap
+void scan(std::string pos){
+    std::ifstream file("rssi.txt");
+    //Signal quality (0 - 100)
+    //This extracts signal quality.
+    //wlanAssociationAttributes Contains Wi-Fi connection details.
+
+    LONG pRssi = GetRSSI();
+    ULONG signalQuality = GetSignalQuality();
+    //Print RSSI value
+    PrintToTerminal("RSSI: " + std::to_string(pRssi) + " dBm");
+    //Print Signal Strength
+    PrintToTerminal("Signal Strength: " + std::to_string(signalQuality) + "%");
+    bool roomFound = false;
+    std::vector<RoomData> rooms;
+    RoomData temp;
+
+    if (!file) {
+        PrintToTerminal("No existing RSSI data found. Creating new file.\n");
     }
 
-    //Cleanup interface memory.
-    if (pIfList != NULL)
-        WlanFreeMemory(pIfList);
-    //Ends WLAN session.
-    WlanCloseHandle(hClient, NULL);
+    if (file.is_open())
+    {
+
+        // Read all data
+        while (file >> temp.room >> temp.rssi >> temp.status) {
+            // Update matching room
+            if (temp.room == pos) {
+                temp.rssi = pRssi;
+                roomFound = true;
+            }
+            rooms.push_back(temp);
+        }
+        file.close();
+    }
+
+    // Add new room if not found
+    if (!roomFound) 
+    {
+        RoomData newRoom;
+        newRoom.room = pos;
+        newRoom.rssi = pRssi;
+        newRoom.status = 1;
+        rooms.push_back(newRoom);
+    }
+
+    std::ofstream outFile("rssi.txt");
+
+    if (!outFile.is_open()) {
+        PrintToTerminal("Failed to locate file\n");
+        return;
+    }
+
+    for (const auto& room : rooms) {
+        outFile << room.room << " "  << room.rssi << " " << room.status << "\n";
+    }
+
+    outFile.close();
+    PrintToTerminal("Room updated successfully\n");
+
 }
 
 
@@ -475,103 +548,27 @@ void scan(std::string pos){
 void RSSIWorker()
 {
     //Runs until application exits
-    while (g_running){
+    while (g_running)
+    {
+        LONG rssi = GetRSSI();
+            {
+                std::lock_guard<std::mutex> lock(g_rssiMutex);
 
-        HANDLE hClient = NULL; //reference/pointer to a Windows resource to store the Wi-Fi session handle
-        DWORD dwVersion = 0; //Windows unsigned 32-bit integer type to stores WLAN API version
-        DWORD dwResult = 0; //Stores success/error codes from API calls
-        DWORD dwResultone = 0; 
-        LONG* pRssi = NULL; //Stores RSSI value
-
-        //connects your program to the Windows Wi-Fi service
-        dwResult = WlanOpenHandle(2, NULL, &dwVersion, &hClient);
-
-        //Checks if function failed
-        if (dwResult != ERROR_SUCCESS){
-            PrintToTerminal("Failed to open WLAN handle\n");
-        }
-
-        PWLAN_INTERFACE_INFO_LIST pIfList = NULL; //Will hold all Wi-Fi adapters/interfaces data
-
-        //Asks Windows to give all Wi-Fi interfaces
-        dwResult = WlanEnumInterfaces( hClient, NULL, &pIfList);
-
-        //Error check again and ensures interface enumeration worked.
-        if (dwResult != ERROR_SUCCESS){
-            PrintToTerminal("Failed to enumerate interfaces\n");
-            WlanCloseHandle(hClient,NULL); //Frees WLAN resources before exiting
-        }
-
-        //Loop through interfaces
-        //Iterates through every Wi-Fi adapter.
-        //pIfList->dwNumberOfItems is Structure member containing total interfaces.
-        for (unsigned int i = 0; i < pIfList->dwNumberOfItems; i++) {
-
-            //Gets current adapter information.
-            PWLAN_INTERFACE_INFO pIfInfo = &pIfList->InterfaceInfo[i];
-
-            //Will store current Wi-Fi connection details.
-            WLAN_CONNECTION_ATTRIBUTES* pConnectInfo = NULL;
-            DWORD dataSize = 0; //Stores returned data size.
-            WLAN_OPCODE_VALUE_TYPE opCode; //Stores query result type.
-
-
-            //asks Windows to tell about the current Wi-Fi connection.
-            dwResult = WlanQueryInterface(
-                hClient,
-                &pIfInfo->InterfaceGuid,
-                wlan_intf_opcode_rssi,
-                NULL,
-                &dataSize,
-                (PVOID*)&pRssi,
-                &opCode
-            );
-
-            //asks windows to measure RSSI value
-            dwResultone = WlanQueryInterface(
-            hClient,
-            &pIfInfo->InterfaceGuid,
-            wlan_intf_opcode_current_connection,
-            NULL,
-            &dataSize,
-            (PVOID*)&pConnectInfo,
-            &opCode
-            );
-
-            //Check Query Success and Proceeds only if Wi-Fi query worked.
-            if (dwResult == ERROR_SUCCESS  && dwResultone == ERROR_SUCCESS) {
-                // Signal quality (0 - 100)
-                //This extracts signal quality.
-                //Print RSSI value
+                // Scroll left
+                for (size_t i = 0; i < g_rssiSpectrum.size() - 1; i++)
                 {
-                    std::lock_guard<std::mutex> lock(g_rssiMutex);
-
-                    // Scroll left
-                    for (size_t i = 0; i < g_rssiSpectrum.size() - 1; i++)
-                    {
-                        // Shift graph left Creates scrolling waveform
-                        g_rssiSpectrum[i] = g_rssiSpectrum[i + 1];
-                    }
-
-                    //Add newest RSSI: Pushes latest signal
-                    g_rssiSpectrum.back() = (float)(*pRssi);
+                    // Shift graph left Creates scrolling waveform
+                    g_rssiSpectrum[i] = g_rssiSpectrum[i + 1];
                 }
-                //Free Connection Memory
-                WlanFreeMemory(pConnectInfo);
-                WlanFreeMemory(pRssi);
-            }
-        }
 
-        //Cleanup interface memory.
-        if (pIfList != NULL)
-            WlanFreeMemory(pIfList);
-        //Ends WLAN session.
-        WlanCloseHandle(hClient, NULL);
-        //Updates every 500 ms
-        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+                //Add newest RSSI: Pushes latest signal
+                g_rssiSpectrum.back() = (float)(rssi);
+            }
+            std::this_thread::sleep_for(
+                std::chrono::milliseconds(500)
+        );
     }
 }
-
 
 
 // Application entry point
@@ -612,6 +609,12 @@ int main()
     (void)io;
 
     ImGui::StyleColorsDark();
+
+    if(!InitializeWiFi())
+    {
+        std::cout << "Failed to initialize WiFi\n";
+        return -1;
+    }
 
     // Start background thread
     std::thread rssiThread(RSSIWorker);
@@ -664,12 +667,12 @@ int main()
         ImGui::Text("Choose room number");
         ImGui::InputInt("Number", &number);
         if (ImGui::Button("Scan Now")){
-            if(number <= 35){
+            if(number >= 1 && number <= 35){
                 scan(std::to_string(number));
                 glDeleteTextures(1, &heatmapTexture);
                 heatmapTexture = mapping();
             } else {
-                PrintToTerminal("Choose below 36");
+                PrintToTerminal("Choose between 1 and 36");
             }
         }
 
@@ -735,6 +738,14 @@ int main()
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();
+
+    if(g_hClient)
+    {
+        WlanCloseHandle(
+            g_hClient,
+            NULL
+        );
+    }
 
     glfwDestroyWindow(window);
     glfwTerminate();

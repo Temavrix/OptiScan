@@ -296,6 +296,14 @@ dependencies/imgui/imgui_widgets.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.s
 .PHONY : dependencies/imgui/imgui_widgets.cpp.s
 
+resources.obj: resources.rc.obj
+.PHONY : resources.obj
+
+# target to build an object file
+resources.rc.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\OptiScan.dir\build.make CMakeFiles/OptiScan.dir/resources.rc.obj
+.PHONY : resources.rc.obj
+
 src/optiscan.obj: src/optiscan.cpp.obj
 .PHONY : src/optiscan.obj
 
@@ -350,6 +358,7 @@ help:
 	@echo ... dependencies/imgui/imgui_widgets.obj
 	@echo ... dependencies/imgui/imgui_widgets.i
 	@echo ... dependencies/imgui/imgui_widgets.s
+	@echo ... resources.obj
 	@echo ... src/optiscan.obj
 	@echo ... src/optiscan.i
 	@echo ... src/optiscan.s

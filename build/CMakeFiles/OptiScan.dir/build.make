@@ -86,11 +86,16 @@ CMakeFiles/OptiScan.dir/src/optiscan.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/OptiScan.dir/src/optiscan.cpp.s"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\src\optiscan.cpp -o CMakeFiles\OptiScan.dir\src\optiscan.cpp.s
 
+CMakeFiles/OptiScan.dir/resources.rc.obj: CMakeFiles/OptiScan.dir/flags.make
+CMakeFiles/OptiScan.dir/resources.rc.obj: C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/resources.rc
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building RC object CMakeFiles/OptiScan.dir/resources.rc.obj"
+	C:\msys64\ucrt64\bin\windres.exe -O coff $(RC_DEFINES) $(RC_INCLUDES) $(RC_FLAGS) C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\resources.rc CMakeFiles\OptiScan.dir\resources.rc.obj
+
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj: CMakeFiles/OptiScan.dir/flags.make
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj: CMakeFiles/OptiScan.dir/includes_CXX.rsp
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj: C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/imgui.cpp
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj: CMakeFiles/OptiScan.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj -MF CMakeFiles\OptiScan.dir\dependencies\imgui\imgui.cpp.obj.d -o CMakeFiles\OptiScan.dir\dependencies\imgui\imgui.cpp.obj -c C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\dependencies\imgui\imgui.cpp
 
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.i: cmake_force
@@ -105,7 +110,7 @@ CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj: CMakeFiles/OptiSc
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj: CMakeFiles/OptiScan.dir/includes_CXX.rsp
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj: C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/imgui_demo.cpp
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj: CMakeFiles/OptiScan.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj -MF CMakeFiles\OptiScan.dir\dependencies\imgui\imgui_demo.cpp.obj.d -o CMakeFiles\OptiScan.dir\dependencies\imgui\imgui_demo.cpp.obj -c C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\dependencies\imgui\imgui_demo.cpp
 
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.i: cmake_force
@@ -120,7 +125,7 @@ CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj: CMakeFiles/OptiSc
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj: CMakeFiles/OptiScan.dir/includes_CXX.rsp
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj: C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/imgui_draw.cpp
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj: CMakeFiles/OptiScan.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj -MF CMakeFiles\OptiScan.dir\dependencies\imgui\imgui_draw.cpp.obj.d -o CMakeFiles\OptiScan.dir\dependencies\imgui\imgui_draw.cpp.obj -c C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\dependencies\imgui\imgui_draw.cpp
 
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.i: cmake_force
@@ -135,7 +140,7 @@ CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.obj: CMakeFiles/Opti
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.obj: CMakeFiles/OptiScan.dir/includes_CXX.rsp
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.obj: C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/imgui_tables.cpp
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.obj: CMakeFiles/OptiScan.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.obj -MF CMakeFiles\OptiScan.dir\dependencies\imgui\imgui_tables.cpp.obj.d -o CMakeFiles\OptiScan.dir\dependencies\imgui\imgui_tables.cpp.obj -c C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\dependencies\imgui\imgui_tables.cpp
 
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_tables.cpp.i: cmake_force
@@ -150,7 +155,7 @@ CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.obj: CMakeFiles/Opt
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.obj: CMakeFiles/OptiScan.dir/includes_CXX.rsp
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.obj: C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/imgui_widgets.cpp
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.obj: CMakeFiles/OptiScan.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.obj -MF CMakeFiles\OptiScan.dir\dependencies\imgui\imgui_widgets.cpp.obj.d -o CMakeFiles\OptiScan.dir\dependencies\imgui\imgui_widgets.cpp.obj -c C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\dependencies\imgui\imgui_widgets.cpp
 
 CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_widgets.cpp.i: cmake_force
@@ -165,7 +170,7 @@ CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.obj: CMa
 CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.obj: CMakeFiles/OptiScan.dir/includes_CXX.rsp
 CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.obj: C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/backends/imgui_impl_glfw.cpp
 CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.obj: CMakeFiles/OptiScan.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.obj -MF CMakeFiles\OptiScan.dir\dependencies\imgui\backends\imgui_impl_glfw.cpp.obj.d -o CMakeFiles\OptiScan.dir\dependencies\imgui\backends\imgui_impl_glfw.cpp.obj -c C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\dependencies\imgui\backends\imgui_impl_glfw.cpp
 
 CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_glfw.cpp.i: cmake_force
@@ -180,7 +185,7 @@ CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj: 
 CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj: CMakeFiles/OptiScan.dir/includes_CXX.rsp
 CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj: C:/Users/Mahadhevha/Downloads/Temavrix/TemavrixProjects/OptiScan/dependencies/imgui/backends/imgui_impl_opengl3.cpp
 CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj: CMakeFiles/OptiScan.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.obj -MF CMakeFiles\OptiScan.dir\dependencies\imgui\backends\imgui_impl_opengl3.cpp.obj.d -o CMakeFiles\OptiScan.dir\dependencies\imgui\backends\imgui_impl_opengl3.cpp.obj -c C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\dependencies\imgui\backends\imgui_impl_opengl3.cpp
 
 CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.i: cmake_force
@@ -194,6 +199,7 @@ CMakeFiles/OptiScan.dir/dependencies/imgui/backends/imgui_impl_opengl3.cpp.s: cm
 # Object files for target OptiScan
 OptiScan_OBJECTS = \
 "CMakeFiles/OptiScan.dir/src/optiscan.cpp.obj" \
+"CMakeFiles/OptiScan.dir/resources.rc.obj" \
 "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj" \
 "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj" \
 "CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj" \
@@ -206,6 +212,7 @@ OptiScan_OBJECTS = \
 OptiScan_EXTERNAL_OBJECTS =
 
 OptiScan.exe: CMakeFiles/OptiScan.dir/src/optiscan.cpp.obj
+OptiScan.exe: CMakeFiles/OptiScan.dir/resources.rc.obj
 OptiScan.exe: CMakeFiles/OptiScan.dir/dependencies/imgui/imgui.cpp.obj
 OptiScan.exe: CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_demo.cpp.obj
 OptiScan.exe: CMakeFiles/OptiScan.dir/dependencies/imgui/imgui_draw.cpp.obj
@@ -276,7 +283,7 @@ OptiScan.exe: C:/msys64/ucrt64/lib/libopencv_core.dll.a
 OptiScan.exe: CMakeFiles/OptiScan.dir/linkLibs.rsp
 OptiScan.exe: CMakeFiles/OptiScan.dir/objects1.rsp
 OptiScan.exe: CMakeFiles/OptiScan.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable OptiScan.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\Mahadhevha\Downloads\Temavrix\TemavrixProjects\OptiScan\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable OptiScan.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\OptiScan.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
